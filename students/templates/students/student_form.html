@@ -1,0 +1,12 @@
+{% extends 'students/base.html' %}
+{% block content %}
+{% with ns=request.resolver_match.namespace %}
+<h1>{% if object %}Edit student{% else %}Add student{% endif %} ({{ ns|upper }})</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    <a href="{% url ns|add:':list' %}">Cancel</a>
+</form>
+{% endwith %}
+{% endblock %}

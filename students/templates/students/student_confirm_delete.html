@@ -1,0 +1,12 @@
+{% extends 'students/base.html' %}
+{% block content %}
+{% with ns=request.resolver_match.namespace %}
+<h1>Delete student ({{ ns|upper }})</h1>
+<p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+    <a href="{% url ns|add:':list' %}">Cancel</a>
+</form>
+{% endwith %}
+{% endblock %}

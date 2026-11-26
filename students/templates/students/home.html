@@ -1,0 +1,29 @@
+{% extends 'students/base.html' %}
+{% block content %}
+<h1>Student Management</h1>
+<p>Choose a version to manage students:</p>
+<ul>
+    <li><a href="{% url 'fbv:list' %}">Function-Based Views (FBV)</a></li>
+    <li><a href="{% url 'cbv:list' %}">Class-Based Views (CBV)</a></li>
+    <li><a href="{% url 'admin:index' %}">Admin site</a></li>
+</ul>
+<h2>Group members</h2>
+<table>
+    <tr>
+        <th>No.</th>
+        <th>Full name</th>
+        <th>Registration number</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Name here</td>
+        <td>Reg. no. here</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Name here</td>
+        <td>Reg. no. here</td>
+    </tr>
+    <!-- add the other 4 rows -->
+</table>
+{% endblock %}
